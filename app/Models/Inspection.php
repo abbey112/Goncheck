@@ -8,6 +8,7 @@ class Inspection extends Model
 {
     protected $fillable = [
         'equipment_id',
+        'user_id',
         'inspection_date',
         'checklist_result',
         'remarks',

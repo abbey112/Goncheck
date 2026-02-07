@@ -85,25 +85,25 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('inspection.index')}}">
               <span data-feather="users"></span>
               Inspections
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('site.index')}}">
               <span data-feather="bar-chart-2"></span>
               Sites
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('accident.index')}}">
               <span data-feather="layers"></span>
               Accidents
             </a>
           </li>
              <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('equipment.index')}}">
               <span data-feather="layers"></span>
               Equipments
             </a>

@@ -17,7 +17,7 @@ class Accident extends Model
     protected $casts = [
         'accident_date' => 'date'
     ];
-      public function equipment()
+      public function equipments()
     {
         return $this->belongsTo(Equipment::class);
     }

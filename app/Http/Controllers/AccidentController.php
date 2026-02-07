@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Accident;
 use Illuminate\Http\Request;
 
 class AccidentController extends Controller
@@ -11,7 +12,8 @@ class AccidentController extends Controller
      */
     public function index()
     {
-        //
+        $accidents = Accident::with('equipment', 'site')->get();
+        return view('accident.index', compact('accidents'));
     }
 
     /**

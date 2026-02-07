@@ -19,7 +19,7 @@ class MaintenanceLog extends Model
          'maintenance_date' => 'date',
         'next_service_date' => 'date',
     ];
-     public function equipment()
+     public function equipments()
     {
         return $this->belongsTo(Equipment::class);
     }
