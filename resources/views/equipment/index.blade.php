@@ -151,7 +151,7 @@
           <div class="btn-group me-2">
             <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
             <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
-            @role('admin')
+            @role('admin|site_engineer')
                 <a href="{{ route('equipment.create') }}" class="btn btn-primary">Create Equipment</a>
             @endrole
 
@@ -168,8 +168,8 @@
           <thead>
             <tr>
               <th scope="col">Serial number</th>
-              <th scope="col">Site</th>
               <th scope="col"> Name</th>
+              <th scope="col">Site</th>
               <th scope="col">Category</th>
               <th scope="col">Condition</th>
                <th scope="col">Status</th>
@@ -180,8 +180,8 @@
         @foreach ($equipments as $equipment )
             <tr>
               <td>{{$equipment->serial_number}}</td>
-              <td>{{$equipment->site->site_name}}</td>
               <td>{{$equipment->name}}</td>
+              <td>{{$equipment->site->site_name}}</td>
                <td>{{$equipment->category}}</td>
               <td>{{ $equipment->conditions }}</td>
               <td>{{ $equipment->status }}</td>
@@ -220,7 +220,7 @@
                     <div class="modal-body">
                         <!-- Name -->
                         <div class="mb-3">
-                            <label class="form-label">Site Name</label>
+                            <label class="form-label">Equipment Name</label>
                             <input
                                 type="text"
                                 name="name"

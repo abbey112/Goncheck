@@ -9,7 +9,7 @@ class SiteController extends Controller
 {
 
     public function __construct() {
-        $this->middleware(['auth', 'role:admin'] )->only('create', 'store', 'edit', 'update', 'delete');
+        $this->middleware(['auth'] );
     }
     /**
      * Display a listing of the resource.
@@ -26,6 +26,12 @@ class SiteController extends Controller
      */
     public function create()
     {
+         if (!auth()->user()->hasRole('admin')) {
+        return redirect()
+            ->back()
+            ->route('site.index')
+            ->with('error', 'You are not allowed to create a site.');
+    }
         
         return view('site.create');
     }
@@ -73,6 +79,11 @@ class SiteController extends Controller
      */
     public function update(Request $request, Site $site)
     {
+         if (!auth()->user()->hasRole('admin')) {
+        return redirect()
+            ->route('site.index')
+            ->with('error', 'You are not allowed to update a site.');
+    }
            $request->validate([
             'site_name' => 'required|string|max:255',
             'location' => 'required|string|max:255',

@@ -8,6 +8,10 @@ use Illuminate\Http\Request;
 
 class EquipmentController extends Controller
 {
+    public function __construct() 
+    {
+        $this->middleware(['auth']);
+    }
     /**
      * Display a listing of the resource.
      */
@@ -76,6 +80,8 @@ class EquipmentController extends Controller
      */
     public function update(Request $request, Equipment $equipment)
     {
+       
+
                $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string',

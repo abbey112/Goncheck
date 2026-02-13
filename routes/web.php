@@ -58,11 +58,11 @@ Route::delete('/inspection/{inspection}', [App\Http\Controllers\InspectionContro
 //Accidents Routes
 Route::middleware(['auth'])->group(function () {
 Route::get('/accident', [App\Http\Controllers\AccidentController::class, 'index'])->name('accident.index');
-Route::get('/inspection/create', [App\Http\Controllers\InspectionController::class, 'create'])->name('inspection.create');
-Route::post('/inspection', [App\Http\Controllers\InspectionController::class, 'store'])->name('inspection.store');
-Route::get('/inspection/{inspection}/edit', [App\Http\Controllers\InspectionController::class, 'edit'])->name('inspection.edit');
-Route::put('/inspection/{inspection}', [App\Http\Controllers\InspectionController::class, 'update'])->name('inspection.update');
-Route::delete('/inspection/{inspection}', [App\Http\Controllers\InspectionController::class, 'destroy'])->name('inspection.destroy');
+Route::get('/accident/create', [App\Http\Controllers\AccidentController::class, 'create'])->name('accident.create');
+Route::post('/accident', [App\Http\Controllers\AccidentController::class, 'store'])->name('accident.store');
+Route::get('/accident/{accident}/edit', [App\Http\Controllers\AccidentController::class, 'edit'])->name('accident.edit');
+Route::put('/accident/{accident}', [App\Http\Controllers\AccidentController::class, 'update'])->name('accident.update');
+Route::delete('/accident/{accident}', [App\Http\Controllers\AccidentController::class, 'destroy'])->name('accident.destroy');
 });
  
 Auth::routes();

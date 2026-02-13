@@ -17,7 +17,7 @@ class Accident extends Model
     protected $casts = [
         'accident_date' => 'date'
     ];
-      public function equipments()
+      public function equipment()
     {
         return $this->belongsTo(Equipment::class);
     }
@@ -25,7 +25,7 @@ class Accident extends Model
     {
         return $this->belongsTo(Site::class);
     }
-      public function reporter()
+      public function user()
     {
         return $this->belongsTo(User::class, 'reported_by');
     }

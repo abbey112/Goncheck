@@ -67,13 +67,7 @@
       <div class="position-sticky pt-3">
         <ul class="nav flex-column">
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="/admin/users">
-              <span data-feather="home"></span>
-              Dashboard
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="/users">
               <span data-feather="file"></span>
               Users
             </a>
@@ -85,25 +79,25 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('inspection.index')}}">
               <span data-feather="users"></span>
               Inspections
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('site.index')}}">
               <span data-feather="bar-chart-2"></span>
               Sites
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('accident.index')}}">
               <span data-feather="layers"></span>
               Accidents
             </a>
           </li>
              <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('equipment.index')}}">
               <span data-feather="layers"></span>
               Equipments
             </a>
@@ -144,14 +138,17 @@
         </ul>
       </div>
     </nav>
-          <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
       <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
         <h1 class="h2">Dashboard</h1>
         <div class="btn-toolbar mb-2 mb-md-0">
           <div class="btn-group me-2">
             <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
             <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
-            <a href="/users/create" class= "btn btn-success"> Add site </a>
+            @role('admin')
+            <a href="/admin/users/create" class= "btn btn-success"> Add Users </a>
+            @endrole
           </div>
           <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">
             <span data-feather="calendar"></span>
@@ -159,164 +156,40 @@
           </button>
         </div>
       </div>
+
       <h2>Section title</h2>
       <div class="table-responsive">
         <table class="table table-striped table-sm">
           <thead>
             <tr>
               <th scope="col">Serial number</th>
-              <th scope="col">Name</th>
-              <th scope="col">Email</th>
-              <th scope="col">Site</th>
+              <th scope="col">name</th>
+              <th scope="col">email</th>
               <th scope="col">Roles</th>
-               <th scope="col">Action</th>
             </tr>
           </thead>
           <tbody>
+            @foreach ($users as $user)   
             <tr>
-              <td>1,001</td>
-              <td>Nexus</td>
-              <td>Crane</td>
-              <td>last maintained date</td>
-              <td>good</td>
+              <td>{{ $user->id}}</td>
+              <td>{{ $user->name}}</td>
+              <td>{{ $user->email}}</td>
               <td>
-                    <li>
-                        <a class="dropdown-item" href="#">
-                            ✏️ Edit
-                        </a>
-                    </li>
-                    <li>
-                        <form action="#"
-                              method="POST"
-                              onsubmit="return confirm('Are you sure you want to delete this image?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="dropdown-item text-danger">
-                                🗑️ Delete
-                            </button>
-                        </form>
-                      </li>
+                @if($user->roles->count())
+        @foreach($user->roles as $role)
+            <span>
+                {{ ucfirst($role->name) }}
+            </span>
+        @endforeach
+    @else
+        <span class="text-muted">No role</span>
+    @endif
               </td>
+              <td>
+                <td>
+    
             </tr>
-            <tr>
-              <td>1,002</td>
-              <td>placeholder</td>
-              <td>irrelevant</td>
-              <td>visual</td>
-              <td>layout</td>
-              <td>good</td>
-            </tr>
-            <tr>
-              <td>1,003</td>
-              <td>data</td>
-              <td>rich</td>
-              <td>dashboard</td>
-              <td>tabular</td>
-              <td>good</td>
-            </tr>
-            <tr>
-              <td>1,003</td>
-              <td>information</td>
-              <td>placeholder</td>
-              <td>illustrative</td>
-              <td>data</td>
-              <td>good</td>
-            </tr>
-            <tr>
-              <td>1,004</td>
-              <td>text</td>
-              <td>random</td>
-              <td>layout</td>
-              <td>dashboard</td>
-              <td>good</td>
-            </tr>
-            <tr>
-              <td>1,005</td>
-              <td>dashboard</td>
-              <td>irrelevant</td>
-              <td>text</td>
-              <td>placeholder</td>
-              <td>good</td>
-            </tr>
-            <tr>
-              <td>1,006</td>
-              <td>dashboard</td>
-              <td>illustrative</td>
-              <td>rich</td>
-              <td>data</td>
-              <td>good</td>
-            </tr>
-            <tr>
-              <td>1,007</td>
-              <td>placeholder</td>
-              <td>tabular</td>
-              <td>information</td>
-              <td>irrelevant</td>
-              <td>good</td>
-            </tr>
-            <tr>
-              <td>1,008</td>
-              <td>random</td>
-              <td>data</td>
-              <td>placeholder</td>
-              <td>text</td>
-              <td>good</td>
-            </tr>
-            <tr>
-              <td>1,009</td>
-              <td>placeholder</td>
-              <td>irrelevant</td>
-              <td>visual</td>
-              <td>good</td>
-              <td>layout</td>
-            </tr>
-            <tr>
-              <td>1,010</td>
-              <td>data</td>
-              <td>rich</td>
-              <td>dashboard</td>
-              <td>tabular</td>
-              <td>tabular</td>
-            </tr>
-            <tr>
-              <td>1,011</td>
-              <td>information</td>
-              <td>placeholder</td>
-              <td>illustrative</td>
-              <td>data</td>
-            </tr>
-            <tr>
-              <td>1,012</td>
-              <td>text</td>
-              <td>placeholder</td>
-              <td>layout</td>
-              <td>dashboard</td>
-              <td>tabular</td>
-            </tr>
-            <tr>
-              <td>1,013</td>
-              <td>dashboard</td>
-              <td>irrelevant</td>
-              <td>text</td>
-              <td>visual</td>
-              <td>tabular</td>
-            </tr>
-            <tr>
-              <td>1,014</td>
-              <td>dashboard</td>
-              <td>illustrative</td>
-              <td>rich</td>
-              <td>data</td>
-              <td>tabular</td>
-            </tr>
-            <tr>
-              <td>1,015</td>
-              <td>random</td>
-              <td>tabular</td>
-              <td>information</td>
-              <td>text</td>
-              <td>tabular</td>
-            </tr>
+             @endforeach
           </tbody>
         </table>
       </div>

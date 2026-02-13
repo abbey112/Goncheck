@@ -86,7 +86,6 @@ class InspectionController extends Controller
             'inspection_date' => $request->inspection_date,
             'equipment_id'=> $request->equipment_id,
             'checklist_result' => $request->checklist_result,
-            'user_id' => auth()->id(),
             'remarks' =>$request->remarks,
         ]);
 

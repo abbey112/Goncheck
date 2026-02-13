@@ -151,9 +151,8 @@
           <div class="btn-group me-2">
             <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
             <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
-            @role('admin')
                 <a href="{{ route('inspection.create') }}" class="btn btn-primary">Create Inspection</a>
-            @endrole
+            
 
           </div>
           <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">

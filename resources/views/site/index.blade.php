@@ -163,6 +163,11 @@
         </div>
       </div>
       <h2>Section title</h2>
+                        @if(session('error'))
+                            <div class="alert alert-danger">
+                                {{ session('error') }}
+                            </div>
+                        @endif
       <div class="table-responsive">
         <table class="table table-striped table-sm">
           <thead>
@@ -188,12 +193,12 @@
         data-bs-toggle="modal"
         data-bs-target="#editUserModal{{ $site->id }}">
         Edit
-    </button>
-
+              </button>
     <!-- Modal -->
     <div class="modal fade" id="editUserModal{{ $site->id }}" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
+  
 
                 <form action="{{ route('site.update', $site->id) }}" method="POST">
                     @csrf

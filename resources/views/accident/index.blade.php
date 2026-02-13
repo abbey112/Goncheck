@@ -73,7 +73,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('users.index') }}">
               <span data-feather="file"></span>
               Users
             </a>
@@ -85,7 +85,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('inspection.index') }}">
               <span data-feather="users"></span>
               Inspections
             </a>
@@ -97,13 +97,13 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('accident.index')}}">
               <span data-feather="layers"></span>
               Accidents
             </a>
           </li>
              <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('equipment.index')}}">
               <span data-feather="layers"></span>
               Equipments
             </a>
@@ -146,14 +146,13 @@
     </nav>
           <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
       <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-        <h1 class="h2">Dashboard</h1>
+        <h1 class="h2">Accident</h1>
         <div class="btn-toolbar mb-2 mb-md-0">
           <div class="btn-group me-2">
             <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
             <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
-            @role('admin')
-                <a href="{{ route('inspection.create') }}" class="btn btn-primary">Create Inspection</a>
-            @endrole
+                <a href="{{ route('accident.create') }}" class="btn btn-primary">Create Acccident</a>
+
 
           </div>
           <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">
@@ -162,13 +161,13 @@
           </button>
         </div>
       </div>
-      <h2>Section title</h2>
+      <h2>Accidents</h2>
       <div class="table-responsive">
         <table class="table table-striped table-sm">
           <thead>
             <tr>
               <th scope="col">S/N</th>
-              <th scope="col">name </th>
+              <th scope="col">Reported by </th>
               <th scope="col">Accident Date</th>
               <th scope="col"> Equipment</th>
               <th scope="col">Site</th>
@@ -181,9 +180,9 @@
         @foreach ($accidents as $accident )
             <tr>
               <td>{{$accident->id}}</td>
-              <td>{{$accident->user->name}}</td>
+              <td>{{$accident->user->name ?? 'N/A' }}</td>
               <td>{{$accident->accident_date->format('Y-m-d')}}</td>
-              <td>{{ $accident->equipment?->name ?? '—' }}({{ $inspection->equipment?->serial_number ?? '—' }})</td>
+              <td>{{ $accident->equipment?->name ?? '—' }}({{ $accident->equipment?->serial_number ?? '—' }})</td>
               <td>{{$accident->site->site_name}}</td>
               <td>{{$accident->description}}</td>
                <td>{{$accident->injury_level}}</td>
@@ -192,12 +191,12 @@
     <button type="button"
         class="btn btn-primary"
         data-bs-toggle="modal"
-        data-bs-target="#editUserModal{{ $inspection->id }}">
+        data-bs-target="#editUserModal{{ $accident->id }}">
         Edit
     </button>
 
     <!-- Modal -->
-    <div class="modal fade" id="editUserModal{{ $inspection->id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="editUserModal{{ $accident->id }}" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 {{-- Validation Errors --}}
@@ -210,61 +209,75 @@
                           </ul>
                       </div>
                   @endif
-                <form action="{{ route('inspection.update', $inspection->id) }}" method="POST">
+                <form action="{{ route('accident.update', $accident->id) }}" method="POST">
                     @csrf
                     @method('PUT')
 
                     <div class="modal-header">
-                        <h5 class="modal-title">Edit User</h5>
+                        <h5 class="modal-title">Edit </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
                     <div class="modal-body">
 
-                         {{-- Inspection Date --}}
+                         {{-- Accident Date --}}
                       <div class="mb-3">
-                          <label class="form-label">Inspection Date</label>
+                          <label class="form-label">Accident Date</label>
                           <input 
                               type="date" 
-                              name="inspection_date" 
+                              name="accident_date" 
                               class="form-control"
-                              value="{{ old('inspection_date', optional($inspection->inspection_date)->format('Y-m-d')) }}"
+                              value="{{ old('accident_date', optional($accident->accident_date)->format('Y-m-d')) }}"
                           >
                       </div>
                        {{-- Equipment --}}
                           <div class="mb-3">
                               <label class="form-label">Equipment</label>
-                              <select name="equipment_id" class="form-control" required>
+                              <select name="equipment_id" class="form-control" >
                                   <option value="">-- Select Equipment --</option>
                                   @foreach ($equipments as $equipment)
                                       <option 
                                           value="{{ $equipment->id }}"
-                                          {{ old('equipment_id',$inspection->equipment_id) == $equipment->id ? 'selected' : '' }}
+                                          {{ old('equipment_id',$accident->equipment_id) == $equipment->id ? 'selected' : '' }}
                                       >
                                           {{ $equipment->name }} ({{ $equipment->serial_number }})
                                       </option>
                                   @endforeach
                               </select>
                           </div>
-                          {{-- checklist result --}}
+                       {{-- Site --}}
+                          <div class="mb-3">
+                              <label class="form-label">Site</label>
+                              <select name="site_id" class="form-control" >
+                                  <option value="">-- Select Site --</option>
+                                  @foreach ($sites as $site)
+                                      <option 
+                                          value="{{ $site->id }}"
+                                          {{ old('site_id',$accident->site_id) == $site->id ? 'selected' : '' }}
+                                      >
+                                          {{ $site->site_name }}
+                                      </option>
+                                  @endforeach
+                              </select>
+                          </div>
+                          {{-- injury level --}}
                         <div class="mb-3">
-                            <label class="form-label">Checklist Result</label>
-                            <select name="checklist_result" class="form-control">
+                            <label class="form-label">Injury Level</label>
+                            <select name="injury_level" class="form-control">
                                 <option value="">-- Select Condition --</option>
-                                <option value="good" {{ old('condition', $inspection->checklist_result) == 'good' ? 'selected' : '' }}>Good</option>
-                                <option value="fail" {{ old('condition', $inspection->checklist_result) == 'fail' ? 'selected' : '' }}>Fair</option>
-                                <option value="clean" {{ old('condition', $inspection->checklist_result) == 'clean' ? 'selected' : '' }}>Clean</option>
-                                <option value="dirty" {{ old('condition', $inspection->checklist_result) == 'dirty' ? 'selected' : '' }}>Dirty</option>
+                                <option value="minor" {{ old('injury_level', $accident->injury_level) == 'minor' ? 'selected' : '' }}>Minor</option>
+                                <option value="major" {{ old('injury_level', $accident->injury_level) == 'major' ? 'selected' : '' }}>Major</option>
+                                <option value="fatal" {{ old('injury_level', $accident->injury_level) == 'fatal' ? 'selected' : '' }}>Fatal</option>
                             </select>
                         </div>
-                       {{-- Remarks --}}
+                       {{-- Description --}}
                           <div class="mb-3">
-                              <label class="form-label">Remarks</label>
+                              <label class="form-label">Description</label>
                               <textarea 
-                                  name="remarks" 
+                                  name="description" 
                                   class="form-control" 
                                   rows="4"
-                              >{{ old('remarks', $inspection->remarks) }}</textarea>
+                              >{{ old('description', $accident->description) }}</textarea>
                           </div>
                     </div>
 
@@ -279,14 +292,16 @@
     </div>
 </td>       
 <td>
-                        <form action="{{ route('inspection.destroy', $inspection->id) }}"
+                        <form action="{{ route('accident.destroy', $accident->id) }}"
                               method="POST"
                               onsubmit="return confirm('Are you sure you want to delete this User?')">
                             @csrf
                             @method('DELETE')
+                            @role('admin')
                             <button type="submit" class="btn btn-secondary">
                              Delete
                             </button>
+                            @endrole
                         </form>
                    
               </td>
